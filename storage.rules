@@ -1,0 +1,16 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Direct client access to the canonical Obsidian vault is strictly denied (ADR-0006).
+    // All reads, writes, previews, and ZIP exports go through RBAC-enforced Cloud Functions.
+    match /vault/{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Deny everything else by default.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

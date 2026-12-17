@@ -1,0 +1,87 @@
+{
+  "brand": {
+    "name": "BaoTriVN",
+    "tagline": "Portable, Obsidian-ready maintenance & asset portal"
+  },
+  "nav": {
+    "assets": "Assets",
+    "users": "Users & Roles",
+    "exportZip": "Export Vault (ZIP)",
+    "signIn": "Sign in with Google",
+    "signOut": "Sign out",
+    "openPortal": "Open Portal"
+  },
+  "roles": {
+    "admin": "Admin",
+    "editor": "Editor",
+    "viewer": "Viewer"
+  },
+  "welcome": {
+    "badge": "Vendor-Agnostic Obsidian Vault",
+    "headline": "Maintain every asset, own every file.",
+    "subheadline": "Organize properties, rooms, appliances, and hardware in a clean hierarchy — stored as plain Markdown, CSV ledgers, and invoices you can export to Obsidian anytime.",
+    "cta": "Sign in with Google",
+    "features": {
+      "hierarchyTitle": "Flexible Hierarchy",
+      "hierarchyDesc": "Nest apartments, rooms, servers, and appliances to any depth with stable internal IDs.",
+      "obsidianTitle": "Obsidian-Ready Export",
+      "obsidianDesc": "Download the entire vault as a ZIP and open it directly in Obsidian with zero lock-in.",
+      "rbacTitle": "Role-Based Access",
+      "rbacDesc": "Share maintenance records safely across allowlisted Google accounts with Admin, Editor, and Viewer roles."
+    }
+  },
+  "unauthorized": {
+    "title": "Access Not Authorized",
+    "message": "Your Google account ({{email}}) is not on the BaoTriVN allowlist yet. Please ask an administrator to grant you access.",
+    "backHome": "Back to Welcome Page"
+  },
+  "portal": {
+    "assetTree": "Asset Hierarchy",
+    "newAsset": "New Asset",
+    "seedSample": "Load Sample Vault",
+    "emptyVault": "Your vault is empty. Create your first asset or load a sample hierarchy.",
+    "selectPrompt": "Select an asset from the hierarchy to inspect its details and maintenance history.",
+    "details": "Asset Details",
+    "notes": "Notes (Markdown)",
+    "maintenanceHistory": "Maintenance History",
+    "noMaintenance": "No maintenance entries recorded for this asset yet.",
+    "fields": {
+      "id": "Internal ID",
+      "category": "Category",
+      "status": "Status",
+      "purchaseDate": "Purchase Date",
+      "purchasePrice": "Purchase Price",
+      "manufacturer": "Manufacturer",
+      "model": "Model",
+      "serialNumber": "Serial Number",
+      "warrantyUntil": "Warranty Until",
+      "lastMaintenance": "Last Maintenance",
+      "nextMaintenance": "Next Maintenance",
+      "locationNote": "Location Note",
+      "parent": "Parent Asset",
+      "rootLevel": "Top-level (no parent)"
+    },
+    "createModal": {
+      "title": "Create New Asset",
+      "nameLabel": "Public Name *",
+      "namePlaceholder": "e.g., Vacation Apartment, Living Room, Homeserver",
+      "parentLabel": "Parent Asset (optional)",
+      "categoryLabel": "Category",
+      "cancel": "Cancel",
+      "submit": "Create Asset"
+    }
+  },
+  "admin": {
+    "title": "Allowlist & User Roles",
+    "subtitle": "Manage which Google accounts can access BaoTriVN and their permissions.",
+    "emailLabel": "Google Email",
+    "roleLabel": "Role",
+    "addOrUpdate": "Save User",
+    "remove": "Remove",
+    "empty": "No users configured yet."
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong."
+  }
+}

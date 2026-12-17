@@ -1,0 +1,87 @@
+{
+  "brand": {
+    "name": "BaoTriVN",
+    "tagline": "Cổng quản lý bảo trì & tài sản tương thích Obsidian"
+  },
+  "nav": {
+    "assets": "Tài sản",
+    "users": "Người dùng & Quyền",
+    "exportZip": "Xuất Vault (ZIP)",
+    "signIn": "Đăng nhập với Google",
+    "signOut": "Đăng xuất",
+    "openPortal": "Mở cổng quản lý"
+  },
+  "roles": {
+    "admin": "Quản trị",
+    "editor": "Biên tập",
+    "viewer": "Chỉ xem"
+  },
+  "welcome": {
+    "badge": "Kho dữ liệu Obsidian độc lập",
+    "headline": "Quản lý mọi tài sản, làm chủ mọi dữ liệu.",
+    "subheadline": "Tổ chức căn hộ, phòng, thiết bị theo cấu trúc phân cấp — lưu trữ dạng Markdown, bảng CSV và hóa đơn có thể mở trực tiếp bằng Obsidian bất cứ lúc nào.",
+    "cta": "Đăng nhập với Google",
+    "features": {
+      "hierarchyTitle": "Phân cấp linh hoạt",
+      "hierarchyDesc": "Lồng ghép căn hộ, phòng, máy chủ và thiết bị với mã định danh cố định.",
+      "obsidianTitle": "Tương thích Obsidian",
+      "obsidianDesc": "Tải toàn bộ kho dữ liệu dạng ZIP và mở trực tiếp trong Obsidian không phụ thuộc nền tảng.",
+      "rbacTitle": "Phân quyền rõ ràng",
+      "rbacDesc": "Chia sẻ an toàn cho các tài khoản Google được phép với vai trò Quản trị, Biên tập và Chỉ xem."
+    }
+  },
+  "unauthorized": {
+    "title": "Chưa được cấp quyền truy cập",
+    "message": "Tài khoản Google ({{email}}) chưa có trong danh sách cho phép của BaoTriVN. Vui lòng liên hệ quản trị viên.",
+    "backHome": "Quay lại trang chào mừng"
+  },
+  "portal": {
+    "assetTree": "Cây tài sản",
+    "newAsset": "Thêm tài sản",
+    "seedSample": "Tạo dữ liệu mẫu",
+    "emptyVault": "Kho dữ liệu đang trống. Hãy tạo tài sản đầu tiên hoặc tải dữ liệu mẫu.",
+    "selectPrompt": "Chọn một tài sản ở danh sách bên trái để xem chi tiết và lịch sử bảo trì.",
+    "details": "Thông tin chi tiết",
+    "notes": "Ghi chú (Markdown)",
+    "maintenanceHistory": "Lịch sử bảo trì",
+    "noMaintenance": "Chưa có lịch sử bảo trì cho tài sản này.",
+    "fields": {
+      "id": "Mã nội bộ",
+      "category": "Danh mục",
+      "status": "Trạng thái",
+      "purchaseDate": "Ngày mua",
+      "purchasePrice": "Giá mua",
+      "manufacturer": "Hãng sản xuất",
+      "model": "Mẫu / Model",
+      "serialNumber": "Số sê-ri",
+      "warrantyUntil": "Bảo hành đến",
+      "lastMaintenance": "Bảo trì gần nhất",
+      "nextMaintenance": "Bảo trì kế tiếp",
+      "locationNote": "Ghi chú vị trí",
+      "parent": "Tài sản cha",
+      "rootLevel": "Cấp cao nhất (không có cha)"
+    },
+    "createModal": {
+      "title": "Tạo tài sản mới",
+      "nameLabel": "Tên hiển thị *",
+      "namePlaceholder": "VD: Căn hộ nghỉ dưỡng, Phòng khách, Máy chủ",
+      "parentLabel": "Thuộc tài sản (tùy chọn)",
+      "categoryLabel": "Danh mục",
+      "cancel": "Hủy",
+      "submit": "Tạo tài sản"
+    }
+  },
+  "admin": {
+    "title": "Danh sách tài khoản & Phân quyền",
+    "subtitle": "Quản lý tài khoản Google được phép truy cập BaoTriVN và vai trò của họ.",
+    "emailLabel": "Email Google",
+    "roleLabel": "Vai trò",
+    "addOrUpdate": "Lưu tài khoản",
+    "remove": "Xóa",
+    "empty": "Chưa có tài khoản nào."
+  },
+  "common": {
+    "loading": "Đang tải...",
+    "error": "Đã xảy ra lỗi."
+  }
+}

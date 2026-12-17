@@ -1,24 +1,40 @@
 # BaoTriVN (`baotrivn.web.app`)
 
-A multilingual maintenance and asset management portal hosted on **Firebase**, providing a clean web frontend over a **vendor-agnostic, Obsidian-compatible vault stored in Firebase Storage** (with a pluggable storage adapter for future migration if needed).
+A multilingual maintenance and asset management portal hosted on the **free Firebase Spark plan** (Hosting + Auth + Firestore), with **one-click browser-side Obsidian vault ZIP export** and Google Drive links for invoices/PDFs.
 
 ## Core Idea
 
-- **Pleasant Web Frontend**: Public welcome page, multi-account Google Sign-In with `admin` / `editor` / `viewer` roles, and a structured UI to create, browse, and maintain hierarchical assets (e.g., `Vacation Apartment` -> `Living Room` -> `Homeserver`).
-- **Zero Lock-In Data**: All canonical asset records (Markdown + YAML frontmatter), maintenance tables (CSV), and invoices/receipts live in an **Obsidian-compatible vault structure** in Firebase Storage (`vault/`). You can export the entire vault as a ZIP at any time, unzip it on any computer, and open it directly in Obsidian.
-- **Pluggable Storage**: Backend operations run through a `VaultStorageAdapter` interface (`FirebaseStorageAdapter` in production, `LocalFilesystemAdapter` for local dev/testing, with a clean path to Google Drive or other backends if storage limits are ever reached).
-- **Multilingual**: English canonical structure and identifiers, with UI localization built from day one for English (`en`) and Vietnamese (`vi`).
+- **100% Free Firebase Spark Plan**: Uses Firebase Hosting, Google Sign-In, and Cloud Firestore with server-side RBAC in `firestore.rules` (no Cloud Functions or Blaze billing required).
+- **Role-Based Multi-Account Access**: Allowlisted Google accounts with `admin`, `editor`, and `viewer` roles.
+- **Zero Lock-In Obsidian Export**: Export your entire asset hierarchy (`objects/<id>.md` with YAML frontmatter + Google Drive PDF links) and tabular CSV ledgers (`ledgers/assets-index.csv`, `ledgers/maintenance-log.csv`) as an Obsidian-ready ZIP directly in your browser.
+- **Multilingual**: English canonical schema and identifiers, with UI localization in English (`en`) and Vietnamese (`vi`).
+
+## Quick Setup & Deploy (Spark Plan)
+
+1. **Install dependencies & build**:
+   ```bash
+   npm install
+   npm test
+   npm run build
+   ```
+2. **Configure Firebase web app credentials**:
+   Copy `.env.example` to `web/.env.local` and paste your Firebase Web App config from Firebase Console -> Project Settings.
+3. **Bootstrap your first Admin user in Firestore**:
+   In Firebase Console -> **Firestore Database**, create collection `allowlist_users` and add one document with Document ID = `<your-lowercase-email@gmail.com>` and fields:
+   - `email`: `"your-lowercase-email@gmail.com"` (string)
+   - `role`: `"admin"` (string)
+   - `addedAt`: `"2026-12-18T00:00:00Z"` (string)
+4. **Deploy to Firebase Spark**:
+   ```bash
+   npm run build
+   firebase deploy
+   ```
 
 ## Documentation
 
 - [AGENTS.md](AGENTS.md) — Agentic repository guide, invariants, and workflow rules.
-- [Vision & Strategic Objectives](docs/VISION_AND_OBJECTIVES.md) — Goals, non-goals, and confirmed strategic decisions.
-- [Domain Model](docs/DOMAIN_MODEL.md) — Recursive asset hierarchy, mandatory/optional fields, and maintenance logs.
-- [Vault Schema](docs/VAULT_SCHEMA.md) — Obsidian-compatible vault folder layout and file formats.
-- [Roadmap](docs/ROADMAP.md) — Phased delivery plan.
-- [Architecture Decision Records (ADRs)](docs/adr/README.md) — Accepted and superseded architectural decisions.
-
-## Project Status
-
-**Phase 0 Complete — Ready for Phase 1 Scaffolding.**
-All foundational ADRs (`0001`–`0006`) are confirmed and `Accepted`. Next step: scaffold the monorepo (`web/`, `functions/`, `packages/domain/`), Firebase Auth + RBAC, and the Walking Skeleton vault viewer.
+- [Vision & Strategic Objectives](docs/VISION_AND_OBJECTIVES.md)
+- [Domain Model](docs/DOMAIN_MODEL.md)
+- [Vault Schema](docs/VAULT_SCHEMA.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Architecture Decision Records (ADRs)](docs/adr/README.md)

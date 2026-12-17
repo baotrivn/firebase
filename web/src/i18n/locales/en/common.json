@@ -43,6 +43,11 @@
     "selectPrompt": "Select an asset from the hierarchy to inspect its details and maintenance history.",
     "details": "Asset Details",
     "notes": "Notes (Markdown)",
+    "documents": "Documents & Invoices (Google Drive Links)",
+    "noDocuments": "No documents or invoices linked yet.",
+    "addDocument": "Add Link",
+    "docTitlePlaceholder": "Document title (e.g., Purchase Invoice PDF)",
+    "docUrlPlaceholder": "https://drive.google.com/file/d/...",
     "maintenanceHistory": "Maintenance History",
     "noMaintenance": "No maintenance entries recorded for this asset yet.",
     "fields": {

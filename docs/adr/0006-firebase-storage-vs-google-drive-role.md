@@ -1,6 +1,6 @@
 # ADR-0006: Firebase Storage as Primary Vault Store (Pluggable Adapter)
 
-- **Status**: Accepted
+- **Status**: Superseded by [ADR-0007](0007-spark-plan-firestore-and-browser-obsidian-export.md)
 - **Date**: 2026-12-18
 - **Deciders**: Project Owner
 - **Supersedes**: [ADR-0002](0002-google-drive-service-account-backend-proxy.md)

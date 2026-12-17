@@ -15,6 +15,13 @@ export type AssetStatus =
   | "retired"
   | "sold";
 
+export interface AssetAttachmentLink {
+  title: string;
+  url: string;
+  type: "invoice" | "manual" | "photo" | "other";
+  date?: string;
+}
+
 export interface AssetFrontmatter {
   schema_version: number;
   id: string;
@@ -36,6 +43,7 @@ export interface AssetFrontmatter {
   next_maintenance?: string;
   maintenance_interval_days?: number;
   location_note?: string;
+  attachments?: AssetAttachmentLink[];
   tags?: string[];
   created_at?: string;
   updated_at?: string;
@@ -95,6 +103,7 @@ export interface CreateAssetInput {
   next_maintenance?: string;
   maintenance_interval_days?: number;
   location_note?: string;
+  attachments?: AssetAttachmentLink[];
   tags?: string[];
   body?: string;
 }

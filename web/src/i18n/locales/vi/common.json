@@ -43,6 +43,11 @@
     "selectPrompt": "Chọn một tài sản ở danh sách bên trái để xem chi tiết và lịch sử bảo trì.",
     "details": "Thông tin chi tiết",
     "notes": "Ghi chú (Markdown)",
+    "documents": "Tài liệu & Hóa đơn (Liên kết Google Drive)",
+    "noDocuments": "Chưa có tài liệu hoặc hóa đơn nào được liên kết.",
+    "addDocument": "Thêm liên kết",
+    "docTitlePlaceholder": "Tên tài liệu (VD: Hóa đơn mua hàng PDF)",
+    "docUrlPlaceholder": "https://drive.google.com/file/d/...",
     "maintenanceHistory": "Lịch sử bảo trì",
     "noMaintenance": "Chưa có lịch sử bảo trì cho tài sản này.",
     "fields": {

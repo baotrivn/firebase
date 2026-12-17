@@ -2,19 +2,18 @@
   "name": "baotrivn-portal",
   "version": "0.1.0",
   "private": true,
-  "description": "BaoTriVN (baotrivn.web.app) — Multilingual maintenance portal backed by an Obsidian-compatible vault in Firebase Storage",
+  "description": "BaoTriVN (baotrivn.web.app) — Multilingual maintenance portal on Firebase Spark (Hosting + Auth + Firestore) with Obsidian ZIP export",
   "workspaces": [
     "packages/domain",
-    "functions",
     "web"
   ],
   "engines": {
     "node": ">=22.0.0"
   },
   "scripts": {
-    "build": "npm run build -w @baotrivn/domain && npm run build -w @baotrivn/functions && npm run build -w @baotrivn/web",
+    "build": "npm run build -w @baotrivn/domain && npm run build -w @baotrivn/web",
     "test": "npm run test -w @baotrivn/domain",
-    "typecheck": "npm run typecheck -w @baotrivn/domain && npm run typecheck -w @baotrivn/functions && npm run typecheck -w @baotrivn/web",
-    "dev:web": "npm run dev -w @baotrivn/web"
+    "typecheck": "npm run typecheck -w @baotrivn/domain && npm run typecheck -w @baotrivn/web",
+    "dev": "npm run dev -w @baotrivn/web"
   }
 }

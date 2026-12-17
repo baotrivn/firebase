@@ -1,8 +1,14 @@
-import type { AssetRecord, AssetTreeNode, MaintenanceLogEntry } from "@baotrivn/domain";
+import type {
+  AssetAttachmentLink,
+  AssetRecord,
+  AssetTreeNode,
+  MaintenanceLogEntry,
+} from "@baotrivn/domain";
 import {
   ChevronDown,
   ChevronRight,
   Download,
+  ExternalLink,
   FolderTree,
   Globe,
   LogOut,
@@ -101,6 +107,10 @@ export function PortalPage() {
   const [newCategory, setNewCategory] = useState("general");
   const [submitting, setSubmitting] = useState(false);
 
+  const [docTitle, setDocTitle] = useState("");
+  const [docUrl, setDocUrl] = useState("");
+  const [docType, setDocType] = useState<AssetAttachmentLink["type"]>("invoice");
+
   const canEdit = profile?.role === "admin" || profile?.role === "editor";
 
   const loadAssets = async () => {
@@ -174,6 +184,28 @@ export function PortalPage() {
       setNewParentId("");
       await loadAssets();
       setSelectedId(res.asset.frontmatter.id);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t("common.error"));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleAddDocument = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedAsset || !docTitle.trim() || !docUrl.trim()) return;
+    setSubmitting(true);
+    setError(null);
+    try {
+      const res = await api.addAttachmentLink(selectedAsset.frontmatter.id, {
+        title: docTitle.trim(),
+        url: docUrl.trim(),
+        type: docType,
+        date: new Date().toISOString().slice(0, 10),
+      });
+      setSelectedAsset(res.asset);
+      setDocTitle("");
+      setDocUrl("");
     } catch (err) {
       setError(err instanceof Error ? err.message : t("common.error"));
     } finally {
@@ -350,6 +382,79 @@ export function PortalPage() {
                 <pre className="text-sm text-slate-700 whitespace-pre-wrap font-sans leading-relaxed">
                   {selectedAsset.body}
                 </pre>
+              </section>
+
+              <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+                <h2 className="text-sm font-semibold text-slate-900">{t("portal.documents")}</h2>
+                {!selectedAsset.frontmatter.attachments ||
+                selectedAsset.frontmatter.attachments.length === 0 ? (
+                  <p className="text-sm text-slate-500">{t("portal.noDocuments")}</p>
+                ) : (
+                  <ul className="space-y-2 text-sm">
+                    {selectedAsset.frontmatter.attachments.map((docItem, idx) => (
+                      <li key={`${docItem.url}-${idx}`} className="flex items-center gap-2">
+                        <a
+                          href={docItem.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-emerald-700 hover:underline font-medium"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          {docItem.title}
+                        </a>
+                        <span className="text-xs px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 capitalize">
+                          {docItem.type}
+                        </span>
+                        {docItem.date && (
+                          <span className="text-xs text-slate-400">{docItem.date}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {canEdit && (
+                  <form
+                    onSubmit={handleAddDocument}
+                    className="pt-2 border-t border-slate-100 flex flex-col sm:flex-row gap-2"
+                  >
+                    <input
+                      type="text"
+                      required
+                      value={docTitle}
+                      onChange={(e) => setDocTitle(e.target.value)}
+                      placeholder={t("portal.docTitlePlaceholder")}
+                      className="flex-1 px-3 py-1.5 text-sm border border-slate-300 rounded-lg"
+                    />
+                    <input
+                      type="url"
+                      required
+                      value={docUrl}
+                      onChange={(e) => setDocUrl(e.target.value)}
+                      placeholder={t("portal.docUrlPlaceholder")}
+                      className="flex-1 px-3 py-1.5 text-sm border border-slate-300 rounded-lg"
+                    />
+                    <select
+                      value={docType}
+                      onChange={(e) =>
+                        setDocType(e.target.value as AssetAttachmentLink["type"])
+                      }
+                      className="px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg bg-white"
+                    >
+                      <option value="invoice">invoice</option>
+                      <option value="manual">manual</option>
+                      <option value="photo">photo</option>
+                      <option value="other">other</option>
+                    </select>
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="px-3 py-1.5 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 rounded-lg cursor-pointer"
+                    >
+                      {t("portal.addDocument")}
+                    </button>
+                  </form>
+                )}
               </section>
 
               <section className="bg-white rounded-xl border border-slate-200 p-5">

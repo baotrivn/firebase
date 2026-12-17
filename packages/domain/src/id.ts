@@ -1,5 +1,3 @@
-import { randomBytes } from "node:crypto";
-
 const CROCKFORD_BASE32 = "0123456789abcdefghjkmnpqrstvwxyz";
 
 function encodeTime(nowMs: number, length: number): string {
@@ -14,7 +12,8 @@ function encodeTime(nowMs: number, length: number): string {
 }
 
 function encodeRandom(length: number): string {
-  const bytes = randomBytes(length);
+  const bytes = new Uint8Array(length);
+  globalThis.crypto.getRandomValues(bytes);
   let output = "";
   for (let i = 0; i < length; i++) {
     output += CROCKFORD_BASE32[bytes[i] % 32];
@@ -24,6 +23,7 @@ function encodeRandom(length: number): string {
 
 /**
  * Generates an immutable, lexicographically sortable, filesystem-safe ID.
+ * Uses standard Web Crypto so it works identically in Node 22+ and browsers.
  * Example: "obj-01j9x7k3m2a4b6"
  */
 export function generateId(prefix: "obj" | "mnt" = "obj"): string {

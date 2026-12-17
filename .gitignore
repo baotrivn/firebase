@@ -137,6 +137,9 @@ credentials.json
 # Local development sample vault (if generated locally)
 .local-vault/
 
+# Compiled backend functions
+functions/lib/
+
 # TernJS port file
 .tern-port
 

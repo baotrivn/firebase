@@ -121,6 +121,21 @@ dist
 
 # Firebase cache directory
 .firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+pubsub-debug.log
+emulator-data/
+
+# Service Account & Google Cloud Credentials (NEVER commit)
+*service-account*.json
+*serviceaccount*.json
+firebase-adminsdk*.json
+google-credentials*.json
+credentials.json
+
+# Local development sample vault (if generated locally)
+.local-vault/
 
 # TernJS port file
 .tern-port
